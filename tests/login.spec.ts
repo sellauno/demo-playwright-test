@@ -17,3 +17,11 @@ test('login locked user', async({page}) => {
     await expect(page.getByRole('alert')).toContainText('this user has been locked out.');
 });
 
+test('password incorrect', async({page}) => {
+    await page.goto('https://www.saucedemo.com/');
+    await page.getByTestId('username').fill('standard_user');
+    await page.getByTestId('password').fill('wrong_password');
+    await page.getByTestId('login-button').click();
+    await expect(page.getByRole('alert')).toHaveText('Epic sadface: Username and password do not match any user in this service');
+
+})
