@@ -24,4 +24,13 @@ test('password incorrect', async({page}) => {
     await page.getByTestId('login-button').click();
     await expect(page.getByRole('alert')).toHaveText('Epic sadface: Username and password do not match any user in this service');
 
+});
+
+test('username incorrect', async({page}) => {
+    await page.goto('https://www.saucedemo.com/');
+    await page.getByTestId('username').fill('standard_user1');
+    await page.getByTestId('password').fill('secret_sauce');
+    await page.getByTestId('login-button').click();
+    await expect(page.getByRole('alert')).toHaveText('Epic sadface: Username and password do not match any user in this service');
+
 })
