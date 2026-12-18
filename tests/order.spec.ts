@@ -74,3 +74,49 @@ test.describe("positive", () => {
     );
   });
 });
+
+test.describe("negative", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.getByRole("button", { name: "Open Menu" }).click();
+    await page.locator('[data-test="reset-sidebar-link"]').click();
+
+    await page
+      .locator('[data-test="add-to-cart-sauce-labs-bike-light"]')
+      .click();
+    await page.locator('[data-test="shopping-cart-link"]').click();
+    await page.locator('[data-test="checkout"]').click();
+  });
+
+  test("first name empty", async ({ page }) => {
+    await page.locator('[data-test="lastName"]').click();
+    await page.locator('[data-test="lastName"]').fill("abc");
+    await page.locator('[data-test="postalCode"]').click();
+    await page.locator('[data-test="postalCode"]').fill("123000");
+    await page.locator('[data-test="continue"]').click();
+    await expect(page.locator('[data-test="error"]')).toHaveText(
+      "Error: First Name is required",
+    );
+  });
+
+  test("last name empty", async ({ page }) => {
+    await page.locator('[data-test="firstName"]').click();
+    await page.locator('[data-test="firstName"]').fill("abc");
+    await page.locator('[data-test="postalCode"]').click();
+    await page.locator('[data-test="postalCode"]').fill("123000");
+    await page.locator('[data-test="continue"]').click();
+    await expect(page.locator('[data-test="error"]')).toHaveText(
+      "Error: Last Name is required",
+    );
+  });
+
+  test("postal code empty", async ({ page }) => {
+    await page.locator('[data-test="firstName"]').click();
+    await page.locator('[data-test="firstName"]').fill("abc");
+    await page.locator('[data-test="lastName"]').click();
+    await page.locator('[data-test="lastName"]').fill("fgh");
+    await page.locator('[data-test="continue"]').click();
+    await expect(page.locator('[data-test="error"]')).toHaveText(
+      "Error: Postal Code is required",
+    );
+  });
+});
